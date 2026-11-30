@@ -475,13 +475,6 @@
             This method is typically called once every five seconds.
             </remarks>
         </member>
-        <member name="M:GSF.TimeSeries.Adapters.IaonSession.NewMeasurementsHandler(System.Object,GSF.EventArgs{System.Collections.Generic.ICollection{GSF.TimeSeries.IMeasurement}})">
-            <summary>
-            Event handler for new measurement notifications from input adapters and action adapters.
-            </summary>
-            <param name="sender">Event source reference to the adapter that is reporting new measurements.</param>
-            <param name="e">Event arguments for event that contains references to the new measurements.</param>
-        </member>
         <member name="M:GSF.TimeSeries.Adapters.IaonSession.ProcessingCompleteHandler(System.Object,System.EventArgs)">
             <summary>
             Event handler for processing complete notifications from input adapters.
@@ -1642,11 +1635,12 @@
             <param name="onStatusMessage">Raise status messages on this callback</param>
             <param name="onProcessException">Raise exceptions on this callback</param>
         </member>
-        <member name="M:GSF.TimeSeries.Adapters.IRouteMappingTables.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
+        <member name="M:GSF.TimeSeries.Adapters.IRouteMappingTables.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.IFilterAdapter[],GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
             <summary>
             Patches the existing routing table with the supplied adapters.
             </summary>
             <param name="producerAdapters">all of the producers</param>
+            <param name="filterAdapters">all of the filters</param>
             <param name="consumerAdapters">all of the consumers</param>
         </member>
         <member name="M:GSF.TimeSeries.Adapters.IRouteMappingTables.InjectMeasurements(System.Object,GSF.EventArgs{System.Collections.Generic.ICollection{GSF.TimeSeries.IMeasurement}})">
@@ -1911,6 +1905,11 @@
             Instances a new <see cref="T:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue"/>.
             </summary>
         </member>
+        <member name="P:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.RouteCount">
+            <summary>
+            Gets the number of routes in this routing table.
+            </summary>
+        </member>
         <member name="M:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.Initialize(System.Action{System.String},System.Action{System.Exception})">
             <summary>
             Assigns the status messaging callbacks.
@@ -1918,16 +1917,12 @@
             <param name="onStatusMessage">Raise status messages on this callback</param>
             <param name="onProcessException">Raise exceptions on this callback</param>
         </member>
-        <member name="P:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.RouteCount">
-            <summary>
-            Gets the number of routes in this routing table.
-            </summary>
-        </member>
-        <member name="M:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
+        <member name="M:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.IFilterAdapter[],GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
             <summary>
             Patches the existing routing table with the supplied adapters.
             </summary>
             <param name="producerAdapters">all of the producers</param>
+            <param name="filterAdapters">all of the filters</param>
             <param name="consumerAdapters">all of the consumers</param>
         </member>
         <member name="M:GSF.TimeSeries.Adapters.RouteMappingDoubleBufferQueue.InjectMeasurements(System.Object,GSF.EventArgs{System.Collections.Generic.ICollection{GSF.TimeSeries.IMeasurement}})">
@@ -1975,6 +1970,12 @@
             Represents an alternative routing table that has intentional delays to lower overall CPU utilization.
             </summary>
         </member>
+        <member name="F:GSF.TimeSeries.Adapters.RouteMappingHighLatencyLowCpu.GlobalCache.FilterAdapters">
+            <summary>
+            Contains all the adapters that get a chance at filtering
+            input measurements before passing them along to consumers.
+            </summary>
+        </member>
         <member name="F:GSF.TimeSeries.Adapters.RouteMappingHighLatencyLowCpu.GlobalCache.GlobalDestinationLookup">
             <summary>
             Contains all consumers for all adapters regardless of if they are optimized or not.
@@ -2008,11 +2009,12 @@
             <param name="onStatusMessage">Raise status messages on this callback</param>
             <param name="onProcessException">Raise exceptions on this callback</param>
         </member>
-        <member name="M:GSF.TimeSeries.Adapters.RouteMappingHighLatencyLowCpu.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
+        <member name="M:GSF.TimeSeries.Adapters.RouteMappingHighLatencyLowCpu.PatchRoutingTable(GSF.TimeSeries.Adapters.RoutingTablesAdaptersList,GSF.TimeSeries.Adapters.IFilterAdapter[],GSF.TimeSeries.Adapters.RoutingTablesAdaptersList)">
             <summary>
             Patches the existing routing table with the supplied adapters.
             </summary>
             <param name="producerAdapters">all of the producers</param>
+            <param name="filterAdapters">all of the filters</param>
             <param name="consumerAdapters">all of the consumers</param>
         </member>
         <member name="M:GSF.TimeSeries.Adapters.RouteMappingHighLatencyLowCpu.InjectMeasurements(System.Object,GSF.EventArgs{System.Collections.Generic.ICollection{GSF.TimeSeries.IMeasurement}})">
@@ -2062,6 +2064,11 @@
         <member name="P:GSF.TimeSeries.Adapters.RoutingTables.InputAdapters">
             <summary>
             Gets or sets the active <see cref="T:GSF.TimeSeries.Adapters.InputAdapterCollection"/>.
+            </summary>
+        </member>
+        <member name="P:GSF.TimeSeries.Adapters.RoutingTables.FilterAdapters">
+            <summary>
+            Gets or sets the active <see cref="T:GSF.TimeSeries.Adapters.FilterAdapterCollection"/>.
             </summary>
         </member>
         <member name="P:GSF.TimeSeries.Adapters.RoutingTables.ActionAdapters">
@@ -8009,6 +8016,15 @@
             </summary>
             <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources.</param>
         </member>
+        <member name="M:GSF.TimeSeries.ImmediateMeasurements.HasMeasurementID(GSF.TimeSeries.MeasurementKey)">
+            <summary>
+            Determines whether the specified <see cref="T:GSF.TimeSeries.MeasurementKey"/> exists in the current collection of immediate measurements.
+            </summary>
+            <param name="key">The <see cref="T:GSF.TimeSeries.MeasurementKey"/> to locate in the collection.</param>
+            <returns>
+            <c>true</c> if the specified <see cref="T:GSF.TimeSeries.MeasurementKey"/> exists in the collection; otherwise, <c>false</c>.
+            </returns>
+        </member>
         <member name="M:GSF.TimeSeries.ImmediateMeasurements.TaggedMeasurementKeys(System.String)">
             <summary>
             Returns measurement list of specified tag, if it exists.
@@ -9243,6 +9259,9 @@
             <summary>
             Creates a new <see cref="T:GSF.TimeSeries.BufferBlockMeasurement"/> from an existing buffer.
             </summary>
+            <param name="buffer">Source buffer.</param>
+            <param name="startIndex">Start index of valid data in source buffer.</param>
+            <param name="length">Valid length of source buffer.</param>
             <exception cref="T:System.ArgumentNullException"><paramref name="buffer"/> is null.</exception>
             <exception cref="T:System.ArgumentOutOfRangeException">
             <paramref name="startIndex"/> or <paramref name="length"/> is less than 0 -or- 
@@ -9258,6 +9277,37 @@
             <summary>
             Valid length of cached buffer image.
             </summary>
+        </member>
+        <member name="P:GSF.TimeSeries.BufferBlockMeasurement.RequireConfirmation">
+            <summary>
+            Gets or sets a value indicating whether reception of this buffer block must be acknowledged
+            by the subscriber with a <c>ConfirmBufferBlock</c> command.
+            </summary>
+            <remarks>
+            <para>
+            Maps to IEEE Std 2664-2024 Table 8 bit <c>0x01</c> (REQUIRE CONFIRMATION) on the wire.
+            Default value is <c>true</c>, preserving STTP's traditional retransmission semantics where
+            the publisher caches each buffer block until acknowledged and retransmits on timeout.
+            </para>
+            <para>
+            When set to <c>false</c>, the buffer block is fire-and-forget: no retransmission cache entry
+            is added, the retransmission timer is not (re)started, and the subscriber does not emit a
+            confirmation. Useful for high-rate buffer-block streams over reliable transports (TCP)
+            where the round-trip acknowledgement overhead is unnecessary.
+            </para>
+            </remarks>
+        </member>
+        <member name="P:GSF.TimeSeries.BufferBlockMeasurement.Flags">
+            <summary>
+            Gets or sets the raw buffer-block flag byte as it appeared on the wire (IEEE Std 2664-2024
+            Table 8). On receive, this carries the publisher's full intent (REQUIRE CONFIRMATION,
+            COMPRESSED, CACHE INDEX, etc.); on send, this field is unused by the wire codec - the codec
+            constructs the byte from <see cref="P:GSF.TimeSeries.BufferBlockMeasurement.RequireConfirmation"/> and other per-block state.
+            </summary>
+            <remarks>
+            Stored as a raw <see cref="T:System.Byte"/> so this assembly need not take a dependency on the STTP
+            flag enum. Cast to <c>BufferBlockFlags</c> at the call site if structured inspection is needed.
+            </remarks>
         </member>
         <member name="T:GSF.TimeSeries.Transport.CommandMeasurement">
             <summary>
@@ -13346,6 +13396,11 @@
         <member name="P:GSF.TimeSeries.ServiceHostBase.ConfigurationType">
             <summary>
             Gets the defined system <see cref="T:GSF.TimeSeries.ConfigurationType"/>.
+            </summary>
+        </member>
+        <member name="P:GSF.TimeSeries.ServiceHostBase.VerifyLocalCertificatePrivateKey">
+            <summary>
+            Gets or sets flag that determines if the local certificate's private key should be verified upon service start.
             </summary>
         </member>
         <member name="M:GSF.TimeSeries.ServiceHostBase.ServiceStartingHandler(System.Object,GSF.EventArgs{System.String[]})">
