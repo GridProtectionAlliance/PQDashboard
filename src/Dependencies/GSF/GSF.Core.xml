@@ -19948,6 +19948,33 @@
             </para>
             </remarks>
         </member>
+        <member name="T:GSF.Diagnostics.KillOnReleaseJob">
+            <summary>
+            Represents a job that kills all assigned processes when the job is disposed.
+            </summary>
+        </member>
+        <member name="M:GSF.Diagnostics.KillOnReleaseJob.#ctor">
+            <summary>
+            Creates a new job handle and sets JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE.
+            </summary>
+        </member>
+        <member name="P:GSF.Diagnostics.KillOnReleaseJob.IsInvalid">
+            <summary>
+            Gets a flag that indicates whether the job handle is invalid.
+            </summary>
+        </member>
+        <member name="M:GSF.Diagnostics.KillOnReleaseJob.AssignProcess(System.Diagnostics.Process)">
+            <summary>
+            Assigns a process to the job that will be killed when the job is disposed.
+            </summary>
+            <param name="process"></param>
+        </member>
+        <member name="M:GSF.Diagnostics.KillOnReleaseJob.ReleaseHandle">
+            <summary>
+            Releases the job handle, killing all assigned processes.
+            </summary>
+            <returns>True if the job handle was successfully released.</returns>
+        </member>
         <member name="T:GSF.Diagnostics.NamespaceDoc">
             <summary>
             Contains classes used to simplify and standardize performance monitoring for applications.
@@ -25653,6 +25680,26 @@
             Win32 STARTUPINFO structure.
             </summary>
         </member>
+        <member name="T:GSF.Interop.WindowsApi.JobObjectInfoType">
+            <summary>
+            JOBOBJECTINFOCLASS enumeration.
+            </summary>
+        </member>
+        <member name="T:GSF.Interop.WindowsApi.IO_COUNTERS">
+            <summary>
+            Win32 IO_COUNTERS structure.
+            </summary>
+        </member>
+        <member name="T:GSF.Interop.WindowsApi.JOBOBJECT_BASIC_LIMIT_INFORMATION">
+            <summary>
+            Win32 JOBOBJECT_BASIC_LIMIT_INFORMATION structure.
+            </summary>
+        </member>
+        <member name="T:GSF.Interop.WindowsApi.JOBOBJECT_EXTENDED_LIMIT_INFORMATION">
+            <summary>
+            Win32 JOBOBJECT_EXTENDED_LIMIT_INFORMATION structure.
+            </summary>
+        </member>
         <member name="T:GSF.Interop.WindowsApi.SERVICE_DESCRIPTION">
             <summary>
             Win32 SERVICE_DESCRIPTION structure.
@@ -25978,6 +26025,21 @@
         <member name="M:GSF.Interop.WindowsApi.GetCurrentProcess">
             <summary>
             Win32 GetCurrentProcess function.
+            </summary>
+        </member>
+        <member name="M:GSF.Interop.WindowsApi.CreateJobObject(System.IntPtr,System.String)">
+            <summary>
+            Win32 CreateJobObject function.
+            </summary>
+        </member>
+        <member name="M:GSF.Interop.WindowsApi.SetInformationJobObject(System.IntPtr,GSF.Interop.WindowsApi.JobObjectInfoType,System.IntPtr,System.UInt32)">
+            <summary>
+            Win32 SetInformationJobObject function.
+            </summary>
+        </member>
+        <member name="M:GSF.Interop.WindowsApi.AssignProcessToJobObject(System.IntPtr,System.IntPtr)">
+            <summary>
+            Win32 AssignProcessToJobObject function.
             </summary>
         </member>
         <member name="M:GSF.Interop.WindowsApi.CloseHandle(System.IntPtr)">
@@ -38467,6 +38529,20 @@
              </code>
              </remarks>
         </member>
+        <member name="M:GSF.StringExtensions.ParseAsCSV(System.String)">
+            <summary>
+            Parses the string as a CSV document.
+            </summary>
+            <param name="csv">The string to be parsed</param>
+            <returns>An array of rows parsed as CSV data.</returns>
+        </member>
+        <member name="M:GSF.StringExtensions.ReadCSVRow(System.IO.TextReader)">
+            <summary>
+            Reads characters from the text reader and returns a single row of CSV data.
+            </summary>
+            <param name="reader">The text reader providing the CSV data</param>
+            <returns>An array of fields in one row of CSV data or <c>null</c> if there is no more data available from the text reader.</returns>
+        </member>
         <member name="T:GSF.Text.Operation">
             <summary>
             The data structure representing a diff is a List of Diff objects:
@@ -47685,6 +47761,59 @@
             Shows the UTC time.
             </summary>
         </member>
+        <member name="T:GSF.Core.Threading.SynchronizedTask`1">
+            <summary>
+            Represents a task that cannot run while it is already in progress.
+            </summary>
+            <typeparam name="T">The type of object returned by the task when it executes.</typeparam>
+        </member>
+        <member name="M:GSF.Core.Threading.SynchronizedTask`1.#ctor(System.Func{System.Threading.Tasks.Task{`0}})">
+            <summary>
+            Creates a new instance of the <see cref="T:GSF.Core.Threading.SynchronizedTask`1"/> class.
+            </summary>
+            <param name="callback">The callback to be executed when the task runs</param>
+            <exception cref="T:System.ArgumentNullException"><paramref name="callback"/> is null</exception>
+        </member>
+        <member name="P:GSF.Core.Threading.SynchronizedTask`1.IsRunning">
+            <summary>
+            Gets a value to indicate whether the synchronized
+            task is currently executing its callback.
+            </summary>
+        </member>
+        <member name="P:GSF.Core.Threading.SynchronizedTask`1.IsPending">
+            <summary>
+            Gets a value to indiate whether the synchronized task
+            has an additional callback that is pending execution after
+            the currently running task has completed.
+            </summary>
+        </member>
+        <member name="M:GSF.Core.Threading.SynchronizedTask`1.RunAsync">
+            <summary>
+            Executes the callback on another thread or marks the
+            task as pending if the callback is already running.
+            </summary>
+            <returns>A task that completes when the callback completes.</returns>
+        </member>
+        <member name="M:GSF.Core.Threading.SynchronizedTask`1.FlushAsync">
+            <summary>
+            Returns a task that completes when the currently
+            running and pending tasks are both complete.
+            </summary>
+            <returns>A task instance.</returns>
+        </member>
+        <member name="M:GSF.Core.Threading.SynchronizedTask`1.GetAwaiter">
+            <summary>
+            Returns an awaiter used to await the most recently completed callback.
+            </summary>
+            <returns>An awaiter instance.</returns>
+        </member>
+        <member name="M:GSF.Core.Threading.SynchronizedTask`1.ConfigureAwait(System.Boolean)">
+            <summary>
+            Configures an awaiter used to await the most recently completed callback.
+            </summary>
+            <param name="continueOnCapturedContext">true to attempt to marshal the continuation back to the original context captured; otherwise, false</param>
+            <returns>An object used to await the most recently completed callback.</returns>
+        </member>
         <member name="T:GSF.BaselineTimeInterval">
             <summary>
             Time intervals enumeration used by <see cref="M:GSF.Ticks.BaselinedTimestamp(GSF.BaselineTimeInterval)"/> method.
@@ -48717,7 +48846,7 @@
             </summary>
             <param name="timestamp">Timestamp to align.</param>
             <param name="samplesPerSecond">Samples per second to use for distribution.</param>
-            <param name="Baseline"> Starting Timestamp of the Distribution.</param>
+            <param name="baseline">Starting timestamp of the distribution.</param>
             <returns>The nearest distribution timestamp for given <paramref name="timestamp"/>.</returns>
         </member>
         <member name="M:GSF.Ticks.ToSecondDistribution(GSF.Ticks,System.Double,GSF.Ticks,System.Int32)">
@@ -52032,9 +52161,19 @@
             169 kV.
             </summary>
         </member>
+        <member name="F:GSF.Units.EE.VoltageLevel.kV220">
+            <summary>
+            220 kV.
+            </summary>
+        </member>
         <member name="F:GSF.Units.EE.VoltageLevel.kV230">
             <summary>
             230 kV.
+            </summary>
+        </member>
+        <member name="F:GSF.Units.EE.VoltageLevel.kV240">
+            <summary>
+            240 kV.
             </summary>
         </member>
         <member name="F:GSF.Units.EE.VoltageLevel.kV345">
@@ -52045,6 +52184,11 @@
         <member name="F:GSF.Units.EE.VoltageLevel.kV500">
             <summary>
             500 kV.
+            </summary>
+        </member>
+        <member name="F:GSF.Units.EE.VoltageLevel.kV525">
+            <summary>
+            525 kV.
             </summary>
         </member>
         <member name="F:GSF.Units.EE.VoltageLevel.kV765">
